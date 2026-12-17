@@ -35,16 +35,22 @@ final class PerfilResourceTest extends ApiTestCase
     #[Test]
     public function should_return_401_when_token_is_missing(): void
     {
+        // Given una petición sin cabecera Authorization
+        // When se consulta el perfil
         self::createClient()->request('GET', '/api/perfil');
 
+        // Then
         self::assertResponseStatusCodeSame(401);
     }
 
     #[Test]
     public function should_return_401_when_token_is_invalid(): void
     {
+        // Given un token que no existe
+        // When se consulta el perfil
         self::createClient()->request('GET', '/api/perfil', ['auth_bearer' => 'inventado']);
 
+        // Then
         self::assertResponseStatusCodeSame(401);
     }
 }

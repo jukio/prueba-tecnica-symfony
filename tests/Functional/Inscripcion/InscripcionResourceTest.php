@@ -34,7 +34,7 @@ final class InscripcionResourceTest extends ApiTestCase
     }
 
     #[Test]
-    public function should_not_return_inscripciones_of_other_alumnos(): void
+    public function should_not_return_inscripciones_of_other_alumnos_when_listing(): void
     {
         // Given
         $cursoId = $this->crearCurso('Pintura', 2);
@@ -108,26 +108,35 @@ final class InscripcionResourceTest extends ApiTestCase
     #[Test]
     public function should_return_422_when_curso_does_not_exist(): void
     {
+        // Given un identificador de curso que no existe
+        // When un alumno intenta inscribirse
         $this->peticion('POST', '/api/inscripciones', 'token-alumno-1', ['cursoId' => '0193a1f0-2b4d-7d0a-8a51-9e7b1c4f6a99']);
 
+        // Then
         self::assertResponseStatusCodeSame(422);
     }
 
     #[Test]
     public function should_return_403_when_gestor_tries_to_inscribe(): void
     {
+        // Given un curso abierto
         $cursoId = $this->crearCurso('Teatro', 5);
 
+        // When un gestor intenta inscribirse
         $this->peticion('POST', '/api/inscripciones', 'token-gestor', ['cursoId' => $cursoId]);
 
+        // Then
         self::assertResponseStatusCodeSame(403);
     }
 
     #[Test]
     public function should_return_401_when_token_is_missing(): void
     {
+        // Given una petición sin cabecera Authorization
+        // When se listan las inscripciones
         self::createClient()->request('GET', '/api/inscripciones');
 
+        // Then
         self::assertResponseStatusCodeSame(401);
     }
 

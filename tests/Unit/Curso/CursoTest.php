@@ -106,7 +106,7 @@ final class CursoTest extends TestCase
     }
 
     #[Test]
-    public function should_occupy_places_until_curso_is_full(): void
+    public function should_occupy_places_when_reserving_until_curso_is_full(): void
     {
         // Given
         $curso = $this->curso(plazas: 2);

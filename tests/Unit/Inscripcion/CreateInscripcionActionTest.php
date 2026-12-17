@@ -112,7 +112,7 @@ final class CreateInscripcionActionTest extends TestCase
             {
             }
 
-            public function reservarPlaza(string $cursoId): ReservaPlazaResultado
+            public function reservePlaza(string $cursoId): ReservaPlazaResultado
             {
                 return $this->resultado;
             }
