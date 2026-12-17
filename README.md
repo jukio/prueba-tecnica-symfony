@@ -65,7 +65,7 @@ Completa estos apartados.
 
 ## Cambios en el arranque
 
-Ninguno: `make install` y `make test` funcionan igual. Se añadió una migración (`migrations/Version20261217000000.php`) que `make install` ejecuta. Se escribió a mano porque `make diff` necesita el contenedor; conviene comprobar con `bin/console doctrine:schema:validate` que el mapeo y la base coinciden.
+Solo se da permiso de ejecución a `bin/console` y `bin/phpunit`, que el proyecto base commiteó sin él y hacían fallar `make install` en Linux. `make install` y `make test` funcionan igual. Se añadió una migración (`migrations/Version20261217000000.php`) que `make install` ejecuta. Se escribió a mano porque `make diff` necesita el contenedor; conviene comprobar con `bin/console doctrine:schema:validate` que el mapeo y la base coinciden.
 
 La colección y el entorno de Postman están en `postman/`. Ejecuta la colección en orden (carpeta "Flujo completo" primero).
 
@@ -106,5 +106,5 @@ Aproximadamente 2,5 horas de trabajo asistido. ESTIMACIÓN: ajustar con el tiemp
 
 - **Herramienta:** Claude Code (modelo Sonnet 5.5).
 - **Dónde:** código de `src/` (ambos BC y `Shared`), tests de `tests/`, `docs/DECISIONES.md`, `postman/` y los apartados de este README. Las decisiones de diseño (propiedad de las plazas, estrategia por caso, 422 para curso inexistente) las propuso la IA y deben revisarse por la persona que entregue.
-- **Limitación a revisar:** el entorno de desarrollo no tenía PHP 8.4 ni Docker operativo. Solo se ejecutaron los tests unitarios (PHP 8.3); los tests de integración, funcionales, la migración y la colección de Postman están escritos pero NO ejecutados. Hay que lanzar `make test` y la colección antes de entregar.
+- **Verificación:** `make test` (44 tests en verde), `doctrine:schema:validate` (mapeo y base en sincronía) y la colección de Postman ejecutada con newman (19 peticiones, 24 aserciones, 0 fallos). Al ejecutarlos se corrigió un test de integración que reutilizaba el `EntityManager` entre pasos; ahora lo limpia para simular peticiones distintas.
 - **Descartado:** relación Doctrine y `JOIN` entre BC (prohibido por el ADR), llamada directa de `Curso` a `Inscripcion` (dependencia mutua) y atributos de Doctrine en el dominio.

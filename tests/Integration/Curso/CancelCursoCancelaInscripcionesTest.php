@@ -26,18 +26,23 @@ final class CancelCursoCancelaInscripcionesTest extends KernelTestCase
     {
         // Given un curso con dos alumnos inscritos
         $contenedor = self::getContainer();
+        $entityManager = $contenedor->get(EntityManagerInterface::class);
         $cursoId = $contenedor->get(CreateCursoAction::class)->execute(
             new CreateCursoCommand('Cerámica', new \DateTimeImmutable('2027-03-01'), 5),
         );
         $inscribir = $contenedor->get(CreateInscripcionAction::class);
+        // Cada paso simula una petición distinta: el EntityManager arranca limpio.
+        $entityManager->clear();
         $inscribir->execute(new CreateInscripcionCommand(self::ALUMNO_1, $cursoId));
+        $entityManager->clear();
         $inscribir->execute(new CreateInscripcionCommand(self::ALUMNO_2, $cursoId));
+        $entityManager->clear();
 
         // When
         $contenedor->get(CancelCursoAction::class)->execute(new CancelCursoCommand($cursoId));
 
         // Then
-        $contenedor->get(EntityManagerInterface::class)->clear();
+        $entityManager->clear();
         $listar = $contenedor->get(ListInscripcionQuery::class);
         foreach ([self::ALUMNO_1, self::ALUMNO_2] as $alumno) {
             $inscripciones = $listar->execute(new ListInscripcionCriteria($alumno));
