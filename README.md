@@ -96,6 +96,7 @@ La colección y el entorno de Postman están en `postman/`. Ejecuta la colecció
 - `fechaInicio` se envía como `YYYY-MM-DD`; no se valida que sea futura (el enunciado no lo pide).
 - Una inscripción cancelada no impide que el alumno se inscriba de nuevo en un curso abierto (solo cuenta la activa).
 - `GET /api/inscripciones` ordena de la más reciente a la más antigua (UUID v7).
+- Para recibir el JSON plano del enunciado hay que enviar `Accept: application/json`; sin él, API Platform responde en JSON-LD (`application/ld+json`) con el mismo contenido más los campos `@context`, `@id` y `@type`. La colección de Postman ya envía esa cabecera.
 - `ROLE_GESTOR` no puede inscribirse y `ROLE_ALUMNO` no puede crear ni cancelar cursos.
 
 ## Tiempo dedicado
@@ -108,5 +109,5 @@ Unos 45 minutos en total: unos 30 de generación asistida por IA (según el hist
 - **Dónde:** código de `src/` (ambos BC y `Shared`), tests de `tests/`, `docs/DECISIONES.md`, `postman/` y los apartados de este README.
 - **Qué propuso la IA:** las decisiones de diseño: `Curso` como dueño de las plazas, la estrategia elegida en cada caso (A1, B2, C3) y el 422 para un curso inexistente en `POST /api/inscripciones`.
 - **Qué revisé yo:** he leído esas decisiones y el código resultante, y lo he probado con los tests, la colección de Postman y peticiones concurrentes por la última plaza. Una auditoría independiente encontró y se corrigieron estos fallos: datos mal tipados o fuera de rango daban 500 en vez de 422 (el mapa `exception_to_status` pisaba los valores por defecto de API Platform) y un caso de Postman que decía probar la inscripción duplicada y en realidad probaba "sin plazas".
-- **Verificación:** `make test` (47 tests en verde), `doctrine:schema:validate` (mapeo y base en sincronía) y la colección de Postman ejecutada con newman (21 peticiones, 26 aserciones, 0 fallos). Al ejecutarlos se corrigió un test de integración que reutilizaba el `EntityManager` entre pasos; ahora lo limpia para simular peticiones distintas.
+- **Verificación:** `make test` (49 tests en verde), `doctrine:schema:validate` (mapeo y base en sincronía) y la colección de Postman ejecutada con newman (21 peticiones, 26 aserciones, 0 fallos). Al ejecutarlos se corrigió un test de integración que reutilizaba el `EntityManager` entre pasos; ahora lo limpia para simular peticiones distintas.
 - **Descartado:** relación Doctrine y `JOIN` entre BC (prohibido por el ADR), llamada directa de `Curso` a `Inscripcion` (dependencia mutua) y atributos de Doctrine en el dominio.
