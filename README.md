@@ -100,7 +100,7 @@ La colección y el entorno de Postman están en `postman/`. Ejecuta la colecció
 
 ## Tiempo dedicado
 
-Aproximadamente 2,5 horas de trabajo asistido. ESTIMACIÓN: ajustar con el tiempo real antes de entregar.
+Unos 45 minutos en total: unos 30 de generación asistida por IA (el historial de git va de las 11:56 a las 12:26 del 17/12/2026) y unos 15 de revisión y pruebas por mi parte. Es menos que las 2 a 4 horas orientativas del enunciado: la IA aceleró la implementación, pero por eso la revisión humana es la parte que más conviene defender.
 
 ## Uso de IA
 
