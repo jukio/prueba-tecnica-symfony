@@ -48,6 +48,9 @@ final class CursoResourceTest extends ApiTestCase
         yield 'título vacío' => [['titulo' => '', 'fechaInicio' => '2027-03-01', 'plazasMaximas' => 3]];
         yield 'cero plazas' => [['titulo' => 'X', 'fechaInicio' => '2027-03-01', 'plazasMaximas' => 0]];
         yield 'fecha inválida' => [['titulo' => 'X', 'fechaInicio' => 'mañana', 'plazasMaximas' => 3]];
+        yield 'plazas no numéricas' => [['titulo' => 'X', 'fechaInicio' => '2027-03-01', 'plazasMaximas' => 'abc']];
+        yield 'plazas fuera de rango' => [['titulo' => 'X', 'fechaInicio' => '2027-03-01', 'plazasMaximas' => 99999999999]];
+        yield 'título demasiado largo' => [['titulo' => str_repeat('a', 256), 'fechaInicio' => '2027-03-01', 'plazasMaximas' => 3]];
     }
 
     #[Test]

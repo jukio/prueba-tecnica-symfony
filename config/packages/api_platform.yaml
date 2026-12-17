@@ -23,7 +23,11 @@ api_platform:
         App\Inscripcion\Domain\Exception\CursoNoAbiertoException: 409
         App\Inscripcion\Domain\Exception\CursoSinPlazasException: 409
         App\Inscripcion\Domain\Exception\InscripcionDuplicadaException: 409
+        # Al declarar este mapa se pierden los valores por defecto de API Platform: se restauran los de entrada mal formada.
+        Symfony\Component\Serializer\Exception\ExceptionInterface: 400
+        ApiPlatform\Metadata\Exception\InvalidArgumentException: 400
     defaults:
         stateless: true
+        collect_denormalization_errors: true
         cache_headers:
             vary: ['Content-Type', 'Authorization', 'Origin']

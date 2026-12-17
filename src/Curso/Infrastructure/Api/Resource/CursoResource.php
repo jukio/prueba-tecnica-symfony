@@ -46,6 +46,7 @@ final class CursoResource
 
     #[Assert\NotBlank]
     #[Assert\Type('string')]
+    #[Assert\Length(max: 255)]
     public ?string $titulo = null;
 
     #[Assert\NotBlank]
@@ -55,6 +56,7 @@ final class CursoResource
     #[Assert\NotNull]
     #[Assert\Type('int')]
     #[Assert\GreaterThanOrEqual(1)]
+    #[Assert\LessThanOrEqual(65535)]
     public ?int $plazasMaximas = null;
 
     #[ApiProperty(writable: false)]

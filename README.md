@@ -100,11 +100,13 @@ La colección y el entorno de Postman están en `postman/`. Ejecuta la colecció
 
 ## Tiempo dedicado
 
-Unos 45 minutos en total: unos 30 de generación asistida por IA (el historial de git va de las 11:56 a las 12:26 del 17/12/2026) y unos 15 de revisión y pruebas por mi parte. Es menos que las 2 a 4 horas orientativas del enunciado: la IA aceleró la implementación, pero por eso la revisión humana es la parte que más conviene defender.
+Unos 45 minutos en total: unos 30 de generación asistida por IA (según el historial de git) y unos 15 de revisión y pruebas por mi parte. Es menos que las 2 a 4 horas orientativas del enunciado: la IA aceleró la implementación, pero por eso la revisión humana es la parte que más conviene defender.
 
 ## Uso de IA
 
 - **Herramienta:** Claude Code (modelo Sonnet 5.5).
-- **Dónde:** código de `src/` (ambos BC y `Shared`), tests de `tests/`, `docs/DECISIONES.md`, `postman/` y los apartados de este README. Las decisiones de diseño (propiedad de las plazas, estrategia por caso, 422 para curso inexistente) las propuso la IA y deben revisarse por la persona que entregue.
-- **Verificación:** `make test` (44 tests en verde), `doctrine:schema:validate` (mapeo y base en sincronía) y la colección de Postman ejecutada con newman (19 peticiones, 24 aserciones, 0 fallos). Al ejecutarlos se corrigió un test de integración que reutilizaba el `EntityManager` entre pasos; ahora lo limpia para simular peticiones distintas.
+- **Dónde:** código de `src/` (ambos BC y `Shared`), tests de `tests/`, `docs/DECISIONES.md`, `postman/` y los apartados de este README.
+- **Qué propuso la IA:** las decisiones de diseño: `Curso` como dueño de las plazas, la estrategia elegida en cada caso (A1, B2, C3) y el 422 para un curso inexistente en `POST /api/inscripciones`.
+- **Qué revisé yo:** he leído esas decisiones y el código resultante, y lo he probado con los tests, la colección de Postman y peticiones concurrentes por la última plaza. Una auditoría independiente encontró y se corrigieron estos fallos: datos mal tipados o fuera de rango daban 500 en vez de 422 (el mapa `exception_to_status` pisaba los valores por defecto de API Platform) y un caso de Postman que decía probar la inscripción duplicada y en realidad probaba "sin plazas".
+- **Verificación:** `make test` (47 tests en verde), `doctrine:schema:validate` (mapeo y base en sincronía) y la colección de Postman ejecutada con newman (21 peticiones, 26 aserciones, 0 fallos). Al ejecutarlos se corrigió un test de integración que reutilizaba el `EntityManager` entre pasos; ahora lo limpia para simular peticiones distintas.
 - **Descartado:** relación Doctrine y `JOIN` entre BC (prohibido por el ADR), llamada directa de `Curso` a `Inscripcion` (dependencia mutua) y atributos de Doctrine en el dominio.
