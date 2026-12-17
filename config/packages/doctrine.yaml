@@ -2,6 +2,15 @@ doctrine:
     dbal:
         url: '%env(resolve:DATABASE_URL)%'
         profiling_collect_backtrace: '%kernel.debug%'
+        types:
+            curso_id: App\Curso\Infrastructure\Persistence\Doctrine\Type\CursoIdType
+            titulo_curso: App\Curso\Infrastructure\Persistence\Doctrine\Type\TituloCursoType
+            plazas_maximas: App\Curso\Infrastructure\Persistence\Doctrine\Type\PlazasMaximasType
+            estado_curso: App\Curso\Infrastructure\Persistence\Doctrine\Type\EstadoCursoType
+            inscripcion_id: App\Inscripcion\Infrastructure\Persistence\Doctrine\Type\InscripcionIdType
+            alumno_id: App\Inscripcion\Infrastructure\Persistence\Doctrine\Type\AlumnoIdType
+            inscripcion_curso_id: App\Inscripcion\Infrastructure\Persistence\Doctrine\Type\CursoIdType
+            estado_inscripcion: App\Inscripcion\Infrastructure\Persistence\Doctrine\Type\EstadoInscripcionType
     orm:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore
