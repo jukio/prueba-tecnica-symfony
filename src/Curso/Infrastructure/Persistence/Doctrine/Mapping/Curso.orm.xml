@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Curso\Domain\Entity\Curso" table="cur_cursos">
+        <id name="id" type="curso_id" column="id"/>
+        <field name="titulo" type="titulo_curso" column="titulo"/>
+        <field name="fechaInicio" type="date_immutable" column="fecha_inicio"/>
+        <field name="plazasMaximas" type="plazas_maximas" column="plazas_maximas"/>
+        <field name="plazasOcupadas" type="integer" column="plazas_ocupadas"/>
+        <field name="estado" type="estado_curso" column="estado"/>
+    </entity>
+</doctrine-mapping>
