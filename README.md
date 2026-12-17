@@ -102,6 +102,7 @@ La colección y el entorno de Postman están en `postman/`. Ejecuta la colecció
 ## Tiempo dedicado
 
 Aproximadamente 2 horas en total: la generación inicial con IA (unos 30 minutos según el historial de git) y las sesiones posteriores de verificación, corrección y preparación de la entrega.
+
 ## Uso de IA
 
 - **Herramienta:** Claude Code (modelo Sonnet 5.5). Una segunda instancia de IA hizo una auditoría independiente del código.
