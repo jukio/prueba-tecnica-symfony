@@ -1,0 +1,33 @@
+parameters:
+    # Usuarios simulados: token => identificador y roles
+    app.tokens_simulados:
+        token-gestor:
+            id: 3f0c2f0e-6a55-4c0e-9d0b-0d2a6f6f1a01
+            roles: [ROLE_GESTOR]
+        token-alumno-1:
+            id: 3f0c2f0e-6a55-4c0e-9d0b-0d2a6f6f1a02
+            roles: [ROLE_ALUMNO]
+        token-alumno-2:
+            id: 3f0c2f0e-6a55-4c0e-9d0b-0d2a6f6f1a03
+            roles: [ROLE_ALUMNO]
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Kernel.php'
+            - '../src/*/Domain/{Entity,ValueObject,Event,Exception}/'
+
+    App\Shared\Infrastructure\Security\TokenSimuladoHandler:
+        arguments:
+            $tokens: '%app.tokens_simulados%'
+
+    # Solo errores en la salida del contenedor (make logs)
+    logger:
+        class: Symfony\Component\HttpKernel\Log\Logger
+        arguments:
+            $minLevel: error

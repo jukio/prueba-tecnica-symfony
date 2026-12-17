@@ -1,0 +1,19 @@
+api_platform:
+    title: Cursos e inscripciones
+    version: 1.0.0
+    formats:
+        jsonld: ['application/ld+json']
+        json: ['application/json']
+    mapping:
+        paths:
+            - '%kernel.project_dir%/src/Shared/Infrastructure/Api/Resource'
+            - '%kernel.project_dir%/src/Curso/Infrastructure/Api/Resource'
+            - '%kernel.project_dir%/src/Inscripcion/Infrastructure/Api/Resource'
+    swagger:
+        http_auth:
+            Bearer:
+                scheme: bearer
+    defaults:
+        stateless: true
+        cache_headers:
+            vary: ['Content-Type', 'Authorization', 'Origin']

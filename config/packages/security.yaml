@@ -1,0 +1,15 @@
+security:
+    firewalls:
+        dev:
+            pattern: ^/(_profiler|_wdt|css|images|js|bundles)/
+            security: false
+        main:
+            stateless: true
+            access_token:
+                token_handler: App\Shared\Infrastructure\Security\TokenSimuladoHandler
+
+    access_control:
+        # La documentación de la API es pública; el resto necesita token
+        - { path: '^/api/?$', roles: PUBLIC_ACCESS }
+        - { path: '^/api/(docs|contexts)', roles: PUBLIC_ACCESS }
+        - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
