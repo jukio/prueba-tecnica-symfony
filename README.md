@@ -65,18 +65,46 @@ Completa estos apartados.
 
 ## Cambios en el arranque
 
-<!-- Solo si hace falta algún paso más. -->
+Ninguno: `make install` y `make test` funcionan igual. Se añadió una migración (`migrations/Version20261217000000.php`) que `make install` ejecuta. Se escribió a mano porque `make diff` necesita el contenedor; conviene comprobar con `bin/console doctrine:schema:validate` que el mapeo y la base coinciden.
+
+La colección y el entorno de Postman están en `postman/`. Ejecuta la colección en orden (carpeta "Flujo completo" primero).
+
+## Arquitectura en una pantalla
+
+- `Curso` es dueño de las plazas (capacidad y ocupación). Expone a otros BC una fachada en `Application/Facade` y un evento (`Domain/Event/CursoWasCancelledEvent`).
+- `Inscripcion` consume esa fachada (casos A y C) y escucha el evento (caso B). Nunca toca tablas ni clases internas de `Curso`.
+- Razonamiento completo, alternativas, concurrencia y evolución: [docs/DECISIONES.md](docs/DECISIONES.md).
 
 ## Qué he dejado fuera
 
+- Test de concurrencia real sobre la última plaza (requiere procesos paralelos). El bloqueo pesimista está implementado y razonado, no probado bajo carga.
+- Liberar plazas: no hay baja voluntaria, el contador de ocupación solo crece.
+- Entrega asíncrona del evento de cancelación (outbox). Hoy es síncrona y atómica.
+- Un `GET /api/inscripciones/{id}`: no se pidió; la ruta existe solo como `NotExposed` para que API Platform genere el IRI.
+
 ## Qué mejoraría
+
+- Outbox y Messenger para el caso B si crece el volumen de inscripciones por curso.
+- Proyección de lectura propia en `Inscripcion` (CQRS) si el listado se vuelve crítico.
+- Bloqueo con `UPDATE ... WHERE plazas_ocupadas < plazas_maximas` para reducir la ventana de bloqueo.
+- Roles y tokens reales (JWT) en lugar de los tokens fijos.
 
 ## Supuestos
 
-<!-- Decisiones tomadas ante puntos ambiguos del enunciado. -->
+- `POST /api/inscripciones` con un curso inexistente devuelve **422**, no 404: la URL existe y el dato inválido está en el cuerpo (el 404 queda para recursos de la URL).
+- Un curso cancelado o sin plazas devuelve **409**.
+- `fechaInicio` se envía como `YYYY-MM-DD`; no se valida que sea futura (el enunciado no lo pide).
+- Una inscripción cancelada no impide que el alumno se inscriba de nuevo en un curso abierto (solo cuenta la activa).
+- `GET /api/inscripciones` ordena de la más reciente a la más antigua (UUID v7).
+- `ROLE_GESTOR` no puede inscribirse y `ROLE_ALUMNO` no puede crear ni cancelar cursos.
 
 ## Tiempo dedicado
 
+Aproximadamente 2,5 horas de trabajo asistido. ESTIMACIÓN: ajustar con el tiempo real antes de entregar.
+
 ## Uso de IA
 
-<!-- Herramientas, partes en las que las has usado (archivos o carpetas) y qué has revisado, corregido o descartado. Si no has usado ninguna, indícalo. -->
+- **Herramienta:** Claude Code (modelo Sonnet 5.5).
+- **Dónde:** código de `src/` (ambos BC y `Shared`), tests de `tests/`, `docs/DECISIONES.md`, `postman/` y los apartados de este README. Las decisiones de diseño (propiedad de las plazas, estrategia por caso, 422 para curso inexistente) las propuso la IA y deben revisarse por la persona que entregue.
+- **Limitación a revisar:** el entorno de desarrollo no tenía PHP 8.4 ni Docker operativo. Solo se ejecutaron los tests unitarios (PHP 8.3); los tests de integración, funcionales, la migración y la colección de Postman están escritos pero NO ejecutados. Hay que lanzar `make test` y la colección antes de entregar.
+- **Descartado:** relación Doctrine y `JOIN` entre BC (prohibido por el ADR), llamada directa de `Curso` a `Inscripcion` (dependencia mutua) y atributos de Doctrine en el dominio.
