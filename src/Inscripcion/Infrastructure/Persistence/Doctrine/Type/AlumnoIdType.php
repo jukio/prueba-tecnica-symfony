@@ -11,7 +11,7 @@ final class AlumnoIdType extends AbstractUuidType
 {
     public const string NAME = 'alumno_id';
 
-    protected function claseId(): string
+    protected function idClass(): string
     {
         return AlumnoId::class;
     }

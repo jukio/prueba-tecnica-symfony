@@ -9,6 +9,7 @@ use ApiPlatform\State\ProcessorInterface;
 use App\Inscripcion\Application\UseCase\Action\Command\CreateInscripcionCommand;
 use App\Inscripcion\Application\UseCase\Action\CreateInscripcionAction;
 use App\Inscripcion\Infrastructure\Api\Resource\InscripcionResource;
+use App\Inscripcion\Domain\ValueObject\EstadoInscripcion;
 use Symfony\Bundle\SecurityBundle\Security;
 
 /**
@@ -29,7 +30,7 @@ final readonly class InscripcionProcessor implements ProcessorInterface
         $alumnoId = $this->security->getUser()?->getUserIdentifier() ?? throw new \LogicException('Usuario no autenticado.');
 
         $data->id = $this->createInscripcion->execute(new CreateInscripcionCommand($alumnoId, (string) $data->cursoId));
-        $data->estado = 'activa';
+        $data->estado = EstadoInscripcion::Activa->value;
 
         return $data;
     }

@@ -14,7 +14,7 @@ use Doctrine\DBAL\Types\Type;
 abstract class AbstractUuidType extends Type
 {
     /** @return class-string<Uuid> */
-    abstract protected function claseId(): string;
+    abstract protected function idClass(): string;
 
     public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
     {
@@ -27,7 +27,7 @@ abstract class AbstractUuidType extends Type
             return $value;
         }
 
-        return ($this->claseId())::fromString((string) $value);
+        return ($this->idClass())::fromString((string) $value);
     }
 
     public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): ?string

@@ -11,7 +11,7 @@ final class CursoIdType extends AbstractUuidType
 {
     public const string NAME = 'inscripcion_curso_id';
 
-    protected function claseId(): string
+    protected function idClass(): string
     {
         return CursoId::class;
     }

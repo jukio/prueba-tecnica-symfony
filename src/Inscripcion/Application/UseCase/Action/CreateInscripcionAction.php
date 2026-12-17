@@ -43,7 +43,7 @@ final readonly class CreateInscripcionAction
     public function execute(CreateInscripcionCommand $command): string
     {
         return $this->transaction->run(function () use ($command): string {
-            $resultado = $this->cursos->reservarPlaza($command->cursoId);
+            $resultado = $this->cursos->reservePlaza($command->cursoId);
 
             match ($resultado) {
                 ReservaPlazaResultado::Reservada => null,

@@ -15,7 +15,7 @@ final readonly class CursoFacade implements CursoFacadeInterface
     {
     }
 
-    public function reservarPlaza(string $cursoId): ReservaPlazaResultado
+    public function reservePlaza(string $cursoId): ReservaPlazaResultado
     {
         $curso = CursoId::isValid($cursoId) ? $this->cursos->findByIdForUpdate(CursoId::fromString($cursoId)) : null;
 

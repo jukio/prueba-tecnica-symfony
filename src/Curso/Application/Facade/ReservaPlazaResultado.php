@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Curso\Application\Facade;
 
 /**
- * Respuesta de CursoFacadeInterface::reservarPlaza(). Evita que otros BC conozcan las excepciones de dominio de Curso.
+ * Respuesta de CursoFacadeInterface::reservePlaza(). Evita que otros BC conozcan las excepciones de dominio de Curso.
  */
 enum ReservaPlazaResultado: string
 {

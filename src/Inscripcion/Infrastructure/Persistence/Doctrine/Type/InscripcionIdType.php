@@ -11,7 +11,7 @@ final class InscripcionIdType extends AbstractUuidType
 {
     public const string NAME = 'inscripcion_id';
 
-    protected function claseId(): string
+    protected function idClass(): string
     {
         return InscripcionId::class;
     }

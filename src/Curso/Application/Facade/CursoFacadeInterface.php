@@ -15,7 +15,7 @@ interface CursoFacadeInterface
      * Ocupa una plaza del curso. Debe llamarse dentro de una transacción: bloquea la fila del curso hasta
      * su fin, de modo que dos reservas simultáneas de la última plaza se serializan.
      */
-    public function reservarPlaza(string $cursoId): ReservaPlazaResultado;
+    public function reservePlaza(string $cursoId): ReservaPlazaResultado;
 
     /**
      * Consulta por lotes (una sola query, sin importar cuántos ids lleguen).
