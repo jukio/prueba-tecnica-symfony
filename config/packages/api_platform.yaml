@@ -13,6 +13,16 @@ api_platform:
         http_auth:
             Bearer:
                 scheme: bearer
+    # Traducción de las excepciones de dominio a códigos HTTP
+    exception_to_status:
+        App\Curso\Domain\Exception\CursoNoEncontradoException: 404
+        App\Curso\Domain\Exception\TituloVacioException: 422
+        App\Curso\Domain\Exception\PlazasMaximasInvalidasException: 422
+        App\Curso\Domain\Exception\CursoYaCanceladoException: 409
+        App\Inscripcion\Domain\Exception\CursoNoExisteException: 422
+        App\Inscripcion\Domain\Exception\CursoNoAbiertoException: 409
+        App\Inscripcion\Domain\Exception\CursoSinPlazasException: 409
+        App\Inscripcion\Domain\Exception\InscripcionDuplicadaException: 409
     defaults:
         stateless: true
         cache_headers:
