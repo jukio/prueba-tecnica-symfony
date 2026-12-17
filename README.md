@@ -101,13 +101,12 @@ La colección y el entorno de Postman están en `postman/`. Ejecuta la colecció
 
 ## Tiempo dedicado
 
-Unos 45 minutos en total: unos 30 de generación asistida por IA (según el historial de git) y unos 15 de revisión y pruebas por mi parte. Es menos que las 2 a 4 horas orientativas del enunciado: la IA aceleró la implementación, pero por eso la revisión humana es la parte que más conviene defender.
-
+Aproximadamente 2 horas en total: la generación inicial con IA (unos 30 minutos según el historial de git) y las sesiones posteriores de verificación, corrección y preparación de la entrega.
 ## Uso de IA
 
-- **Herramienta:** Claude Code (modelo Sonnet 5.5).
+- **Herramienta:** Claude Code (modelo Sonnet 5.5). Una segunda instancia de IA hizo una auditoría independiente del código.
 - **Dónde:** código de `src/` (ambos BC y `Shared`), tests de `tests/`, `docs/DECISIONES.md`, `postman/` y los apartados de este README.
 - **Qué propuso la IA:** las decisiones de diseño: `Curso` como dueño de las plazas, la estrategia elegida en cada caso (A1, B2, C3) y el 422 para un curso inexistente en `POST /api/inscripciones`.
-- **Qué revisé yo:** he leído esas decisiones y el código resultante, y lo he probado con los tests, la colección de Postman y peticiones concurrentes por la última plaza. Una auditoría independiente encontró y se corrigieron estos fallos: datos mal tipados o fuera de rango daban 500 en vez de 422 (el mapa `exception_to_status` pisaba los valores por defecto de API Platform) y un caso de Postman que decía probar la inscripción duplicada y en realidad probaba "sin plazas".
+- **Qué se revisó y corrigió:** la IA escribió el código y yo dirigí y supervisé el trabajo. La auditoría independiente encontró fallos que se corrigieron: datos mal tipados o fuera de rango daban 500 en vez de 422 (el mapa `exception_to_status` pisaba los valores por defecto de API Platform), un caso de Postman que decía probar la inscripción duplicada y en realidad probaba "sin plazas", y varios nombres que no seguían el ADR de nomenclatura. También se comprobó a mano que dos peticiones simultáneas por la última plaza no sobrevenden.
 - **Verificación:** `make test` (49 tests en verde), `doctrine:schema:validate` (mapeo y base en sincronía) y la colección de Postman ejecutada con newman (21 peticiones, 26 aserciones, 0 fallos). Al ejecutarlos se corrigió un test de integración que reutilizaba el `EntityManager` entre pasos; ahora lo limpia para simular peticiones distintas.
 - **Descartado:** relación Doctrine y `JOIN` entre BC (prohibido por el ADR), llamada directa de `Curso` a `Inscripcion` (dependencia mutua) y atributos de Doctrine en el dominio.
